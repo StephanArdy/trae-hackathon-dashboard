@@ -29,21 +29,10 @@ const postToneByStatus: Record<PostStatus, BadgeTone> = {
 function platformMeta(platform: string) {
   const normalized = platform.toLowerCase();
 
-  if (normalized === "linkedin") {
-    return { label: "LinkedIn", Icon: BriefcaseBusiness };
-  }
-
-  if (normalized === "twitter" || normalized === "x") {
-    return { label: "X", Icon: X };
-  }
-
-  if (normalized === "instagram") {
-    return { label: "Instagram", Icon: Camera };
-  }
-
-  if (normalized === "tiktok") {
-    return { label: "TikTok", Icon: Music2 };
-  }
+  if (normalized === "linkedin") return { label: "LinkedIn", Icon: BriefcaseBusiness };
+  if (normalized === "twitter" || normalized === "x") return { label: "X", Icon: X };
+  if (normalized === "instagram") return { label: "Instagram", Icon: Camera };
+  if (normalized === "tiktok") return { label: "TikTok", Icon: Music2 };
 
   return { label: platform, Icon: Music2 };
 }
@@ -65,40 +54,39 @@ export function PlatformContentCard({
     <Link
       href={`/launches/${launchId}/contents/${contentId}`}
       className={cn(
-        "group flex items-start gap-4 rounded-2xl border bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "group flex h-full flex-col overflow-hidden rounded-lg border bg-card transition hover:border-foreground/20 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
         className,
       )}
     >
+      <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+            <Icon className="size-3.5" aria-hidden="true" />
+          </span>
+          <span className="truncate text-sm font-semibold tracking-tight">{label}</span>
+        </div>
+        <StatusBadge
+          status={postStatus}
+          toneByStatus={postToneByStatus}
+          className="shrink-0 text-[0.65rem]"
+        />
+      </div>
+
+      <div className="border-t border-border" />
+
       <MediaPreview
         thumbnailUrl={thumbnailUrl}
         videoUrl={videoUrl}
         videoStatus={videoStatus}
-        size="sm"
+        size="lg"
+        className="rounded-none border-0"
       />
 
-      <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-              <Icon className="size-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold tracking-tight">
-                {label}
-              </p>
-              <p className="truncate text-xs text-muted-foreground">
-                {platform}
-              </p>
-            </div>
-          </div>
+      <div className="border-t border-border" />
 
-          <StatusBadge status={postStatus} toneByStatus={postToneByStatus} />
-        </div>
-
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">
-          {copy?.trim() ? copy : "Tanpa copy."}
-        </p>
-      </div>
+      <p className="flex-1 p-4 text-sm leading-relaxed text-muted-foreground line-clamp-3">
+        {copy?.trim() ? copy : "Tanpa copy."}
+      </p>
     </Link>
   );
 }
