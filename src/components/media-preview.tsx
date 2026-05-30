@@ -20,6 +20,26 @@ export function MediaPreview({
   const sizeClasses =
     size === "lg" ? "aspect-video w-full" : "h-16 w-16 shrink-0 rounded-xl";
 
+  if (videoStatus === "ready" && videoUrl && size === "lg") {
+    return (
+      <div
+        className={cn(
+          "overflow-hidden rounded-2xl border bg-muted/40",
+          sizeClasses,
+          className,
+        )}
+      >
+        <video
+          src={videoUrl}
+          poster={thumbnailUrl ?? undefined}
+          controls
+          playsInline
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
   if (videoStatus === "pending") {
     return (
       <div
