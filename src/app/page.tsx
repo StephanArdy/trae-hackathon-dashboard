@@ -37,29 +37,36 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="flex-1">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex items-start justify-between gap-6">
-          <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight">Launches</h1>
-            <p className="text-sm text-muted-foreground">
-              Semua launch yang pernah dibuat, diurutkan dari yang terbaru.
-            </p>
-          </div>
+    <main className="flex-1 flex flex-col">
+      <div className="mx-auto w-full max-w-7xl flex-1 flex flex-col px-4 py-12 sm:px-6 lg:px-10">
+        <div className="flex items-baseline justify-between gap-6">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Launches
+          </h1>
+          {launches.length > 0 && (
+            <span className="font-mono text-sm tabular-nums text-muted-foreground">
+              {launches.length}
+            </span>
+          )}
         </div>
+        <div className="mt-4 border-t border-border" />
 
         {launches.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed bg-card p-10 text-center">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-              <Rocket className="size-6" aria-hidden="true" />
+          <div className="mt-10 flex-1 flex items-center justify-center rounded-lg border border-dashed px-6 py-12 text-center sm:px-10">
+            <div>
+              <div className="mx-auto flex size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                <Rocket className="size-5" aria-hidden="true" />
+              </div>
+              <h2 className="mt-5 text-base font-semibold">
+                Belum ada launch
+              </h2>
+              <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
+                Saat launch pertama dibuat, daftar akan muncul di sini.
+              </p>
             </div>
-            <h2 className="mt-4 text-base font-semibold">Belum ada launch</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Saat launch pertama dibuat, daftar akan muncul di sini.
-            </p>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 auto-rows-[minmax(240px,auto)]">
             {launches.map((launch) => (
               <LaunchCard
                 key={launch.id}
